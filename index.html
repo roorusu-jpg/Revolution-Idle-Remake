@@ -54,7 +54,10 @@ const $=id=>document.getElementById(id);
 const fmt=n=>{if(n>=1e9)return (n/1e9).toFixed(2)+"B";if(n>=1e6)return (n/1e6).toFixed(2)+"M";if(n>=1e3)return (n/1e3).toFixed(2)+"K";return Math.floor(n).toLocaleString("ja-JP")};
 function load(){try{return Object.assign({},defaults,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){return Object.assign({},defaults)}}
 function save(){s.last=Date.now();localStorage.setItem(KEY,JSON.stringify(s));$("status").textContent="セーブしました。次回も続きから遊べるよ！"}
-const ringMilestones=[0,100,300,700,1500,3000,6000,12000,25000,50000];\nfunction unlockedRings(){let n=1;for(let i=1;i<ringMilestones.length;i++){if(s.total>=ringMilestones[i])n++;else break}return n}\nfunction ringMultiplier(){return Math.pow(1.5,unlockedRings()-1)}\nfunction perRotation(){return s.mult*ringMultiplier()*(1+s.upgrades.power*.25)*(1+(s.skills.includes("flow")?.5:0))*(1+(s.skills.includes("touch")?.5:0))}
+const ringMilestones=[0,100,300,700,1500,3000,6000,12000,25000,50000];
+function unlockedRings(){let n=1;for(let i=1;i<ringMilestones.length;i++){if(s.total>=ringMilestones[i])n++;else break}return n}
+function ringMultiplier(){return Math.pow(1.5,unlockedRings()-1)}
+function perRotation(){return s.mult*ringMultiplier()*(1+s.upgrades.power*.25)*(1+(s.skills.includes("flow")?.5:0))*(1+(s.skills.includes("touch")?.5:0))}
 function gain(n){s.energy+=n;s.total+=n;s.best=Math.max(s.best,s.energy)}
 const upgrades=[
 {id:"power",name:"エネルギー増幅器",desc:"自動獲得量 +25%",base:20},
@@ -87,7 +90,8 @@ $("theme").onchange=e=>{s.theme=e.target.value;let themes={violet:["#101426","#1
 $("save").onclick=save;
 $("reset").onclick=()=>{if(confirm("セーブデータをすべて消去する？")){localStorage.removeItem(KEY);s=Object.assign({},defaults);render();$("status").textContent="データを初期化しました。"}};
 let elapsed=Math.max(0,Math.min(8*3600,(Date.now()-(s.last||Date.now()))/1000));if(elapsed>5){let bonus=elapsed*s.speed*perRotation()*(s.skills.includes("idle")?1:.5);gain(bonus);$("status").textContent="おかえり！ オフライン中に "+fmt(bonus)+" エネルギーを獲得したよ。"}
-const orbit=$("orbit");for(let i=0;i<10;i++){const ring=document.createElement("div");ring.className="orbit-ring";ring.style.setProperty("--ring-inset",(i*8)+"%");ring.style.setProperty("--ring-color",["#7c8cff","#4de0c1","#ffcf6e","#ff8b76","#b58cff","#55c9ff","#f18acb","#a7e36b","#ffad5c","#f5f5ff"][i]);orbit.insertBefore(ring,orbit.firstChild)}\nlet rotationProgress=0;let lastTick=performance.now();
+const orbit=$("orbit");for(let i=0;i<10;i++){const ring=document.createElement("div");ring.className="orbit-ring";ring.style.setProperty("--ring-inset",(i*8)+"%");ring.style.setProperty("--ring-color",["#7c8cff","#4de0c1","#ffcf6e","#ff8b76","#b58cff","#55c9ff","#f18acb","#a7e36b","#ffad5c","#f5f5ff"][i]);orbit.insertBefore(ring,orbit.firstChild)}
+let rotationProgress=0;let lastTick=performance.now();
 function gameTick(){const now=performance.now();const dt=Math.min(1,(now-lastTick)/1000);lastTick=now;rotationProgress+=s.speed*dt;const completed=Math.floor(rotationProgress);if(completed>0){gain(completed*perRotation());rotationProgress-=completed}$("#orbit").style.transform="rotate("+(rotationProgress*360)+"deg)";$("#rotationProgress").style.width=(rotationProgress*100)+"%";$("#rotationLabel").textContent="次の1周まで "+Math.floor(rotationProgress*100)+"%";render()}
 setInterval(gameTick,50);
 setInterval(()=>localStorage.setItem(KEY,JSON.stringify(Object.assign(s,{last:Date.now()}))),5000);
