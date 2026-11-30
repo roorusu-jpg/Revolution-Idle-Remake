@@ -6,10 +6,17 @@
 <style>
 :root{--bg:#101426;--panel:#1a2038;--panel2:#222b49;--text:#eef2ff;--muted:#a8b2d1;--accent:#7c8cff;--line:#343e60}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#29345e 0,var(--bg) 52%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(16px,calc((100% - 1180px)/2));border-bottom:1px solid var(--line);background:#101426dd;position:sticky;top:0;backdrop-filter:blur(12px);z-index:5}
-h1{font-size:clamp(18px,3vw,25px);margin:0}.version,.muted{color:var(--muted);font-size:12px}main{max-width:1180px;margin:auto;padding:18px 16px 45px;display:grid;grid-template-columns:minmax(300px,.9fr) minmax(360px,1.1fr);gap:16px}
-.panel{background:linear-gradient(145deg,var(--panel),#171d32);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 12px 35px #0003}.stage{grid-row:span 3;display:flex;flex-direction:column;align-items:center;min-height:550px}
-.orbit-wrap{width:min(65vw,350px);aspect-ratio:1;display:grid;place-items:center;position:relative;margin:22px auto}.orbit{position:absolute;inset:0;border-radius:50%;transform:rotate(0deg)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(16px,calc((100% - 1400px)/2));border-bottom:1px solid var(--line);background:#101426ee;position:sticky;top:0;backdrop-filter:blur(12px);z-index:10}
+h1{font-size:clamp(18px,3vw,25px);margin:0}.version,.muted{color:var(--muted);font-size:12px}
+.app-layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;padding:18px 16px 36px}
+.sidebar{display:flex;flex-direction:column;gap:7px;position:sticky;top:88px;height:max-content;padding:10px;background:#121a30;border:1px solid var(--line);border-radius:14px}
+.nav-btn{display:flex;align-items:center;gap:11px;text-align:left;padding:12px 13px;border:1px solid transparent;background:transparent;color:var(--muted);border-radius:9px;font-weight:650}
+.nav-btn:hover{background:var(--panel2);color:var(--text)}.nav-btn.active{background:linear-gradient(110deg,#626ff0aa,#8d72ff44);border-color:var(--accent);color:#fff}
+.nav-icon{width:22px;text-align:center;font-size:17px}.sidebar-caption{padding:12px 10px 4px;color:var(--muted);font-size:10px;letter-spacing:1.5px}
+.pages{min-width:0}.page{display:none}.page.active{display:block}
+.game-grid{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(380px,1.15fr);gap:16px;align-items:start}
+.panel{background:linear-gradient(145deg,var(--panel),#171d32);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 12px 35px #0003}.stage{display:flex;flex-direction:column;align-items:center;min-height:520px;position:sticky;top:88px}
+.orbit-wrap{width:min(30vw,330px);min-width:220px;aspect-ratio:1;display:grid;place-items:center;position:relative;margin:18px auto}.orbit{position:absolute;inset:0;border-radius:50%;transform:rotate(0deg)}
 .orbit-ring{position:absolute;border:2px solid var(--ring);border-radius:50%;inset:var(--inset);opacity:.12;transition:opacity .3s}.orbit-ring.active{opacity:1;filter:drop-shadow(0 0 5px var(--ring))}.orbit-ring::before{content:"";position:absolute;left:calc(50% - 5px);top:-5px;width:10px;height:10px;border-radius:50%;background:var(--ring);box-shadow:0 0 10px var(--ring)}
 .satellite{position:absolute;left:calc(50% - 6px);top:-6px;width:12px;height:12px;border-radius:50%;background:var(--ring);box-shadow:0 0 12px var(--ring)}
 .core{width:20%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8e9cff 38%,#4956c9 78%);box-shadow:0 0 38px #8292ff;z-index:1}
@@ -17,24 +24,52 @@ h1{font-size:clamp(18px,3vw,25px);margin:0}.version,.muted{color:var(--muted);fo
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.stat{background:var(--panel2);padding:10px 5px;border-radius:10px;text-align:center;min-width:0}.stat strong{display:block;font-size:clamp(15px,2.7vw,21px);overflow-wrap:anywhere}.stat span{font-size:11px;color:var(--muted)}
 .progress-track{width:100%;height:7px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:15px}.progress-track div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#4de0c1)}
 button,select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:9px 11px;font:inherit;cursor:pointer}button:hover{border-color:var(--accent);filter:brightness(1.12)}button:disabled{opacity:.4;cursor:not-allowed}button.primary{background:linear-gradient(120deg,#626ff0,#8d72ff);border:0;font-weight:700}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-size:17px}.circle-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;margin:7px 0}.dot{width:23px;height:23px;border-radius:50%;box-shadow:0 0 10px currentColor}.circle-info{min-width:0}.circle-info b{font-size:13px}.circle-info small{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.circle-actions{display:flex;gap:5px;align-items:center}.circle-actions button{padding:7px 8px;font-size:12px;white-space:nowrap}.locked-row{opacity:.45}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}.toolbar{display:flex;gap:8px;align-items:center}footer{max-width:1180px;margin:auto;padding:0 16px 24px;color:var(--muted);font-size:11px;text-align:center}
-@media(max-width:800px){main{grid-template-columns:1fr}.stage{grid-row:auto;min-height:0}.orbit-wrap{width:min(72vw,300px)}header{padding:13px 15px}.circle-row{grid-template-columns:28px minmax(0,1fr) auto}.circle-actions{flex-direction:column}.mults{grid-template-columns:repeat(5,1fr)}}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-size:17px}.circle-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;margin:7px 0}.dot{width:23px;height:23px;border-radius:50%;box-shadow:0 0 10px currentColor}.circle-info{min-width:0}.circle-info b{font-size:13px}.circle-info small{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.circle-actions{display:flex;gap:5px;align-items:center}.circle-actions button{padding:7px 8px;font-size:12px;white-space:nowrap}.locked-row{opacity:.45}
+.page-panel{max-width:900px}.page-description{color:var(--muted);font-size:13px;line-height:1.7}.page-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.option-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}.option-row:last-child{border-bottom:0}
+footer{max-width:1440px;margin:auto;padding:0 16px 24px;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:900px){.game-grid{grid-template-columns:1fr}.stage{position:static;min-height:0}.orbit-wrap{width:min(65vw,310px)}}
+@media(max-width:650px){header{padding:12px 14px}.app-layout{display:block;padding:12px 10px 86px}.sidebar{position:fixed;z-index:20;left:8px;right:8px;bottom:8px;top:auto;height:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px;background:#11182df5;box-shadow:0 8px 30px #0008}.nav-btn{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:7px 2px;font-size:10px;text-align:center}.nav-icon{font-size:17px}.sidebar-caption{display:none}.game-grid{grid-template-columns:1fr}.panel{padding:13px}.orbit-wrap{width:min(72vw,290px);min-width:0}.circle-row{grid-template-columns:25px minmax(0,1fr) auto;gap:7px;padding:9px}.circle-actions{flex-direction:column}.circle-actions button{width:100%;padding:6px}.mults{grid-template-columns:repeat(5,1fr)}.option-row{align-items:flex-start;flex-direction:column;gap:8px}}
 </style></head>
 <body>
-<header><div><h1>◉ Revolution Idle Remake</h1><div class="version">v0.3.0 · 10色のサークル / 基本システム再構築</div></div><div class="toolbar"><label class="muted" for="theme">テーマ</label><select id="theme"><option value="violet">バイオレット</option><option value="ocean">オーシャン</option><option value="sunset">サンセット</option></select></div></header>
-<main>
+<header><div><h1>◉ Revolution Idle Remake</h1><div class="version">v0.3.1 · 10色のサークル / メニュー配置を調整</div></div><div class="version">IDLE GAME</div></header>
+<div class="app-layout">
+<aside class="sidebar" aria-label="ゲームメニュー">
+<div class="sidebar-caption">GAME MENU</div>
+<button class="nav-btn active" data-tab="game"><span class="nav-icon">◉</span><span>Revolution</span></button>
+<button class="nav-btn" data-tab="prestige"><span class="nav-icon">↻</span><span>Prestige</span></button>
+<button class="nav-btn" data-tab="records"><span class="nav-icon">▤</span><span>Records</span></button>
+<button class="nav-btn" data-tab="options"><span class="nav-icon">⚙</span><span>Options</span></button>
+</aside>
+<main class="pages">
+<section class="page active" data-page="game"><div class="game-grid">
 <section class="panel stage">
 <div class="muted">REVOLUTION</div><div class="orbit-wrap"><div class="orbit" id="orbit"><div class="satellite" id="satellite"></div></div><div class="core"></div></div>
 <div class="mults" id="mults"></div>
 <div class="stats"><div class="stat"><strong id="score">0</strong><span>Score</span></div><div class="stat"><strong id="income">0</strong><span>Score / 秒</span></div><div class="stat"><strong id="pmult">x1.00</strong><span>P.Mult</span></div></div>
 <div class="progress-track"><div id="lapbar"></div></div><p class="muted" id="laptext">Red: 0%</p>
-<div class="actions"><button class="primary" id="prestige">Prestige</button><button id="save">セーブ</button><button id="reset">データ初期化</button></div>
 <p class="muted" id="status">サークルを強化してScoreを増やそう。</p>
 </section>
-<section class="panel"><h2 class="section-title">サークル強化 <span class="muted">CIRCLES</span></h2><p class="muted">各色のサークルは1周するたびに対応する倍率を増やし、Scoreを生み出します。</p><div id="circles"></div></section>
-<section class="panel"><h2 class="section-title">Prestige <span class="muted">RESET FOR POWER</span></h2><div class="stats"><div class="stat"><strong id="nextpmult">x1.00</strong><span>Prestige後 P.Mult</span></div><div class="stat"><strong id="nextexp">1.00</strong><span>Prestige後 Exponent</span></div><div class="stat"><strong id="prestigeCount">0</strong><span>Prestige回数</span></div></div><p class="muted">Scoreが1e10に到達するとPrestigeできます。Score・サークルのレベル・Ascensionはリセットされ、P.MultとExponentが強化されます。</p></section>
-<section class="panel"><h2 class="section-title">記録 <span class="muted">RECORDS</span></h2><div class="stats"><div class="stat"><strong id="best">0</strong><span>最高Score</span></div><div class="stat"><strong id="total">0</strong><span>累計Score</span></div><div class="stat"><strong id="ascensions">0</strong><span>Ascensions</span></div></div></section>
-</main><footer>Fan-made learning prototype. Not affiliated with the original game. Progress is saved in this browser.</footer>
+<section class="panel"><h2 class="section-title">サークル強化 <span class="muted">CIRCLES</span></h2><p class="page-description">各色のサークルは1周するたびに対応する倍率を増やし、Scoreを生み出します。</p><div id="circles"></div></section>
+</div></section>
+<section class="page" data-page="prestige"><section class="panel page-panel">
+<h2 class="section-title">Prestige <span class="muted">RESET FOR POWER</span></h2>
+<p class="page-description">Prestigeを行うとScoreとサークルの進行がリセットされる代わりに、P.MultとExponentが強化されます。</p>
+<div class="stats"><div class="stat"><strong id="nextpmult">x1.00</strong><span>Prestige後 P.Mult</span></div><div class="stat"><strong id="nextexp">1.00</strong><span>Prestige後 Exponent</span></div><div class="stat"><strong id="prestigeCount">0</strong><span>Prestige回数</span></div></div>
+<p class="page-description">Scoreが1e10に到達するとPrestigeできます。実行前にリセット内容を確認するよ。</p>
+<div class="page-actions"><button class="primary" id="prestige">Prestige</button><span class="muted" id="prestigeHint">必要Score: 1e10</span></div>
+</section></section>
+<section class="page" data-page="records"><section class="panel page-panel">
+<h2 class="section-title">記録 <span class="muted">RECORDS</span></h2>
+<div class="stats"><div class="stat"><strong id="best">0</strong><span>最高Score</span></div><div class="stat"><strong id="total">0</strong><span>累計Score</span></div><div class="stat"><strong id="ascensions">0</strong><span>Ascensions</span></div></div>
+</section></section>
+<section class="page" data-page="options"><section class="panel page-panel">
+<h2 class="section-title">Options <span class="muted">SETTINGS</span></h2>
+<div class="option-row"><div><b>テーマカラー</b><div class="muted">ゲーム画面の配色を変更</div></div><select id="theme"><option value="violet">バイオレット</option><option value="ocean">オーシャン</option><option value="sunset">サンセット</option></select></div>
+<div class="option-row"><div><b>セーブ</b><div class="muted">現在の進行状況を保存</div></div><button id="save">セーブ</button></div>
+<div class="option-row"><div><b>データ初期化</b><div class="muted">このブラウザのゲームデータをリセット</div></div><button id="reset">データ初期化</button></div>
+</section></section>
+</main></div>
+<footer>Fan-made learning prototype. Not affiliated with the original game. Progress is saved in this browser.</footer>
 <script>
 (()=>{
 const KEY="rir-save-v1";
@@ -90,6 +125,7 @@ $("orbit").querySelectorAll(".orbit-ring").forEach((r,i)=>{r.classList.toggle("a
 ui+=dt;if(ui>.2){render();ui=0}
 }
 const orbit=$("orbit");colors.forEach((d,i)=>{const r=document.createElement("div");r.className="orbit-ring";r.style.setProperty("--inset",(i*8)+"%");r.style.setProperty("--ring",d.hex);orbit.insertBefore(r,orbit.firstChild)});
+document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.dataset.page===btn.dataset.tab));}));
 theme();render();setInterval(tick,40);setInterval(()=>save(true),5000);window.addEventListener("beforeunload",()=>save(true));
 })();
 </script></body></html>
