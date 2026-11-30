@@ -31,7 +31,7 @@ footer{max-width:1440px;margin:auto;padding:0 16px 24px;color:var(--muted);font-
 @media(max-width:650px){header{padding:12px 14px}.app-layout{display:block;padding:10px 9px 16px}.sidebar{position:sticky;z-index:20;top:61px;left:auto;right:auto;bottom:auto;height:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;margin-bottom:10px;background:#11182df5;box-shadow:0 5px 20px #0005}.nav-btn{display:flex;flex-direction:row;justify-content:center;gap:6px;padding:8px 2px;font-size:11px;text-align:center}.nav-icon{font-size:16px}.sidebar-caption{display:none}.game-grid{grid-template-columns:1fr}.panel{padding:13px}.orbit-wrap{width:min(78vw,340px);min-width:0}.circle-row{grid-template-columns:25px minmax(0,1fr) auto;gap:7px;padding:9px}.circle-actions{flex-direction:column}.circle-actions button{width:100%;padding:6px}.mults{grid-template-columns:repeat(4,1fr)}.resource-mults{overflow:hidden}.resource-bar{gap:5px}.resource-bar .stat{padding:8px 2px}.resource-bar .stat strong{font-size:15px}.option-row{align-items:flex-start;flex-direction:column;gap:8px}}
 </style></head>
 <body>
-<header><div><h1>◉ Revolution Idle Remake</h1><div class="version">v0.3.9 · 1周ごとのMult Gainを+0.1に調整</div></div><div class="version">IDLE GAME</div></header>
+<header><div><h1>◉ Revolution Idle Remake</h1><div class="version">v0.4.3 · 本家と同じ数値単位表記に対応</div></div><div class="version">IDLE GAME</div></header>
 <div class="app-layout">
 <aside class="sidebar" aria-label="ゲームメニュー">
 <div class="sidebar-caption">GAME MENU</div>
@@ -106,7 +106,32 @@ let s;
 try{const loaded=JSON.parse(localStorage.getItem(KEY)||"{}");s=Object.assign(fresh(),loaded);if(!Array.isArray(s.circles)||s.circles.length!==10)s=fresh();else if(loaded.multGainVersion!==2){s.circles.forEach(c=>{c.multGain=(Number(c.multGain)||.01)*10});s.multGainVersion=2;}}catch(e){s=fresh()}
 s.infinities=Number.isFinite(s.infinities)?s.infinities:0;s.ip=Number.isFinite(s.ip)?s.ip:0;
 const $=id=>document.getElementById(id);
-const fmt=n=>{if(!Number.isFinite(n))return "∞";if(n>=1e300)return n.toExponential(2);if(n>=1e9)return n.toExponential(2);if(n>=1e6)return (n/1e6).toFixed(2)+"M";if(n>=1e3)return (n/1e3).toFixed(2)+"K";return n.toFixed(n<10?2:0)};
+const suffixRows=[
+["B","T","Qa","Qi","Sx","Sp","Oc","No"],
+["Dc","UDc","DDc","TDc","QaDc","QiDc","SxDc","SpDc","ODc","NDc"],
+["Vg","UVg","DVg","TVg","QaVg","QiVg","SxVg","SpVg","OVg","NVg"],
+["Tg","UTg","DTg","TTg","QaTg","QiTg","SxTg","SpTg","OTg","NTg"],
+["Qd","UQd","DQd","TQd","QaQd","QiQd","SxQd","SpQd","OQd","NQd"],
+["Qt","UQt","DQt","TQt","QaQt","QiQt","SxQt","SpQt","OQt","NQt"],
+["Se","USe","DSe","TSe","QaSe","QiSe","SxSe","SpSe","OSe","NSe"],
+["St","USt","DSt","TSt","QaSt","QiSt","SxSt","SpSt","OSt","NSt"],
+["Og","UOg","DOg","TOg","QaOg","QiOg","SxOg","SpOg","OOg","NOg"],
+["Nn","UNn","DNn","TNn","QaNn","QiNn","SxNn","SpNn","ONn","NNn"]
+];
+const suffixes=suffixRows.flat();
+const fmt=n=>{
+ if(!Number.isFinite(n))return "∞";
+ if(n<0)return "-"+fmt(-n);
+ if(n<0.005)return "0";
+ if(n<100)return Number(n.toFixed(2)).toString();
+ if(n<1e9)return Math.round(n).toLocaleString("en-US");
+ if(n>=1e301)return n.toExponential(2).replace("e+","e");
+ const tier=Math.floor(Math.log10(n)/3)-3;
+ const suffix=suffixes[tier];
+ if(!suffix)return n.toExponential(2).replace("e+","e");
+ const scaled=n/Math.pow(10,(tier+3)*3);
+ return Number(scaled.toPrecision(3)).toString()+" "+suffix;
+};
 const unlocked=i=>i===0||s.circles[i-1].level>=5||s.circles[i-1].asc>0;
 const cap=c=>100+c.asc*10;
 const ascPower=()=>10;
