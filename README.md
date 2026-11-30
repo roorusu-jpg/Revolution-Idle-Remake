@@ -1,22 +1,23 @@
 # Revolution Idle Remake
 
-A browser-based, original incremental-game prototype inspired by the broad idle/circular-progression genre. This project is not affiliated with the original Revolution Idle and does not use its source code or assets.
+A browser-based fan-made learning prototype inspired by the incremental game Revolution Idle. Not affiliated with the original game and does not use its source code or assets.
 
 ## Run locally
 Open `index.html` in a modern browser.
 
 ## Deploy on Render
-Create a **Static Site** connected to this repository:
-- Build Command: leave empty (or use `echo "Static site"`)
+Create a Static Site connected to this repository:
+- Build Command: leave empty (or `echo Static site`)
 - Publish Directory: `.`
 - Branch: `main`
 
-## Prototype features
-- Rotating orbital display and passive energy generation
-- Energy earned per completed revolution, upgrades, and prestige reset
-- Persistent skill tree
-- Theme selection
-- Browser local save and offline progress estimate
+## Current prototype (v0.3.0)
+- Ten independently rotating colored circles
+- Circle-specific levels, lap speeds, multiplier gains, and unlock progression
+- Circle Ascension: reset a circle to level 5, increase Mult Gain, and raise its level cap
+- Score production based on the product of color multipliers and total lap speed
+- Prestige progression with P.Mult and Exponent bonuses
+- Theme selection, local save, and an offline progress estimate
 
-## Version
-v0.1.1
+## Scope
+This build focuses on the core pre-Infinity Revolution loop. Advanced systems such as Promotions, Infinity, Generators, Challenges, and Eternity are not implemented yet.
