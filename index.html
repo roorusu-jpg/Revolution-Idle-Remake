@@ -12,8 +12,10 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;pa
 h1{font-size:clamp(18px,3vw,25px);margin:0;letter-spacing:.02em}.version{font-size:12px;color:var(--muted)}main{max-width:1100px;margin:auto;padding:22px 16px 50px;display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
 .panel{background:linear-gradient(145deg,var(--panel),#171d32);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 35px #0003}.stage{grid-row:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:510px}
 .orbit-wrap{width:min(68vw,330px);aspect-ratio:1;display:grid;place-items:center;position:relative;margin:18px auto 22px}
-.orbit{width:100%;height:100%;border:2px solid #7484ff;border-radius:50%;position:absolute;box-shadow:0 0 24px #7484ff66,inset 0 0 24px #7484ff22}
-.orbit:before,.orbit:after{content:"";position:absolute;inset:12%;border:1px solid #4de0c188;border-radius:50%}.orbit:after{inset:27%;border-color:#ffcf6e99}
+.orbit{width:100%;height:100%;position:absolute;border-radius:50%;transform:rotate(0deg)}
+.orbit-ring{position:absolute;border:2px solid var(--ring-color,#7484ff);border-radius:50%;inset:var(--ring-inset);opacity:.13;transition:opacity .45s,box-shadow .45s,border-color .45s}
+.orbit-ring.unlocked{opacity:1;box-shadow:0 0 13px color-mix(in srgb,var(--ring-color) 55%,transparent),inset 0 0 10px color-mix(in srgb,var(--ring-color) 20%,transparent)}
+.orbit-ring:first-child{border-width:2px}
 .core{width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8e9cff 35%,#4956c9 75%);box-shadow:0 0 40px #8292ff;z-index:1}
 .satellite{position:absolute;width:17px;height:17px;border-radius:50%;background:var(--accent2);box-shadow:0 0 20px var(--accent2);left:calc(50% - 8px);top:-8px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:100%}.stat{background:var(--panel2);padding:12px;border-radius:12px;text-align:center}.stat strong{display:block;font-size:clamp(16px,3vw,22px);overflow-wrap:anywhere}.stat span{font-size:12px;color:var(--muted)}
@@ -25,11 +27,11 @@ footer{max-width:1100px;margin:auto;padding:0 16px 24px;color:var(--muted);font-
 </style>
 </head>
 <body>
-<header><div><h1>◉ Revolution Idle Remake</h1><div class="version">Prototype v0.1.1 · 1周ごとに獲得</div></div><div class="toolbar"><label class="muted" for="theme">テーマ</label><select id="theme"><option value="violet">ネオンバイオレット</option><option value="ocean">オーシャン</option><option value="sunset">サンセット</option></select></div></header>
+<header><div><h1>◉ Revolution Idle Remake</h1><div class="version">Prototype v0.2.0 · 10段階の輪を解放</div></div><div class="toolbar"><label class="muted" for="theme">テーマ</label><select id="theme"><option value="violet">ネオンバイオレット</option><option value="ocean">オーシャン</option><option value="sunset">サンセット</option></select></div></header>
 <main>
 <section class="panel stage">
 <div class="muted">YOUR REVOLUTION</div>
-<div class="orbit-wrap"><div class="orbit" id="orbit"><div class="satellite"></div></div><div class="core"></div></div>
+<div class="orbit-wrap"><div class="orbit" id="orbit"><div class="satellite"></div></div><div class="core"></div></div><p class="muted" id="ringCount">解放した輪：1 / 10</p>
 <div class="stats">
 <div class="stat"><strong id="points">0</strong><span>エネルギー</span></div>
 <div class="stat"><strong id="mult">x1.00</strong><span>倍率</span></div>
@@ -52,7 +54,7 @@ const $=id=>document.getElementById(id);
 const fmt=n=>{if(n>=1e9)return (n/1e9).toFixed(2)+"B";if(n>=1e6)return (n/1e6).toFixed(2)+"M";if(n>=1e3)return (n/1e3).toFixed(2)+"K";return Math.floor(n).toLocaleString("ja-JP")};
 function load(){try{return Object.assign({},defaults,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){return Object.assign({},defaults)}}
 function save(){s.last=Date.now();localStorage.setItem(KEY,JSON.stringify(s));$("status").textContent="セーブしました。次回も続きから遊べるよ！"}
-function perRotation(){return s.mult*(1+s.upgrades.power*.25)*(1+(s.skills.includes("flow")?.5:0))*(1+(s.skills.includes("touch")?.5:0))}
+const ringMilestones=[0,100,300,700,1500,3000,6000,12000,25000,50000];\nfunction unlockedRings(){let n=1;for(let i=1;i<ringMilestones.length;i++){if(s.total>=ringMilestones[i])n++;else break}return n}\nfunction ringMultiplier(){return Math.pow(1.5,unlockedRings()-1)}\nfunction perRotation(){return s.mult*ringMultiplier()*(1+s.upgrades.power*.25)*(1+(s.skills.includes("flow")?.5:0))*(1+(s.skills.includes("touch")?.5:0))}
 function gain(n){s.energy+=n;s.total+=n;s.best=Math.max(s.best,s.energy)}
 const upgrades=[
 {id:"power",name:"エネルギー増幅器",desc:"自動獲得量 +25%",base:20},
@@ -68,10 +70,10 @@ const skills=[
 function cost(u){return Math.floor(u.base*Math.pow(1.65,s.upgrades[u.id]||0))}
 function applyTheme(name){let themes={violet:["#101426","#1a2038","#7c8cff","#4de0c1"],ocean:["#071c2a","#10344a","#39bde8","#65f0d0"],sunset:["#271526","#3c2135","#ff8b76","#ffd16a"]};let t=themes[name]||themes.violet;document.documentElement.style.setProperty("--bg",t[0]);document.documentElement.style.setProperty("--panel",t[1]);document.documentElement.style.setProperty("--accent",t[2]);document.documentElement.style.setProperty("--accent2",t[3]);}
 function render(){
-$("points").textContent=fmt(s.energy);$("mult").textContent="x"+s.mult.toFixed(2);$("speed").textContent=s.speed.toFixed(1);
+$("points").textContent=fmt(s.energy);$("mult").textContent="x"+(s.mult*ringMultiplier()).toFixed(2);$("speed").textContent=s.speed.toFixed(1);$("ringCount").textContent="解放した輪："+unlockedRings()+" / 10";
 $("total").textContent=fmt(s.total);$("best").textContent=fmt(s.best);$("rebirths").textContent=s.rebirths;
 $("prestigeGain").textContent="(+"+Math.floor(Math.sqrt(s.total/1000))+")";
-$("orbit").style.borderColor=getComputedStyle(document.documentElement).getPropertyValue("--accent");
+$("orbit").querySelectorAll(".orbit-ring").forEach((ring,i)=>{ring.classList.toggle("unlocked",i<unlockedRings());});
 $("upgrades").innerHTML=upgrades.map(u=>{let c=cost(u),lv=s.upgrades[u.id]||0;return '<div class="upgrade"><div><strong>'+u.name+' · Lv.'+lv+'</strong><p>'+u.desc+' / 次の費用 '+fmt(c)+'</p></div><button data-up="'+u.id+'" '+(s.energy<c?"disabled":"")+'>購入</button></div>'}).join("");
 $("skills").innerHTML=skills.map(k=>{let on=s.skills.includes(k.id);return '<div class="skill '+(on?"unlocked":"")+'"><strong>'+k.name+'</strong><p>'+k.desc+'</p><p>必要ポイント: '+k.cost+'</p><button data-skill="'+k.id+'" '+(on||s.skillPoints<k.cost?"disabled":"")+'>'+(on?"解放済み":"解放")+'</button></div>'}).join("");
 $("theme").value=s.theme;
@@ -84,8 +86,8 @@ $("prestige").onclick=()=>{let p=Math.floor(Math.sqrt(s.total/1000));if(p<1){$("
 $("theme").onchange=e=>{s.theme=e.target.value;let themes={violet:["#101426","#1a2038","#7c8cff","#4de0c1"],ocean:["#071c2a","#10344a","#39bde8","#65f0d0"],sunset:["#271526","#3c2135","#ff8b76","#ffd16a"]};let t=themes[s.theme];document.documentElement.style.setProperty("--bg",t[0]);document.documentElement.style.setProperty("--panel",t[1]);document.documentElement.style.setProperty("--accent",t[2]);document.documentElement.style.setProperty("--accent2",t[3]);save()};
 $("save").onclick=save;
 $("reset").onclick=()=>{if(confirm("セーブデータをすべて消去する？")){localStorage.removeItem(KEY);s=Object.assign({},defaults);render();$("status").textContent="データを初期化しました。"}};
-let elapsed=Math.max(0,Math.min(8*3600,(Date.now()-(s.last||Date.now()))/1000));if(elapsed>5){let bonus=elapsed*s.speed*perRotation()*(s.skills.includes("idle")?1:.5);gain(bonus);$("#status").textContent="おかえり！ オフライン中に "+fmt(bonus)+" エネルギーを獲得したよ。"}
-let rotationProgress=0;let lastTick=performance.now();
+let elapsed=Math.max(0,Math.min(8*3600,(Date.now()-(s.last||Date.now()))/1000));if(elapsed>5){let bonus=elapsed*s.speed*perRotation()*(s.skills.includes("idle")?1:.5);gain(bonus);$("status").textContent="おかえり！ オフライン中に "+fmt(bonus)+" エネルギーを獲得したよ。"}
+const orbit=$("orbit");for(let i=0;i<10;i++){const ring=document.createElement("div");ring.className="orbit-ring";ring.style.setProperty("--ring-inset",(i*8)+"%");ring.style.setProperty("--ring-color",["#7c8cff","#4de0c1","#ffcf6e","#ff8b76","#b58cff","#55c9ff","#f18acb","#a7e36b","#ffad5c","#f5f5ff"][i]);orbit.insertBefore(ring,orbit.firstChild)}\nlet rotationProgress=0;let lastTick=performance.now();
 function gameTick(){const now=performance.now();const dt=Math.min(1,(now-lastTick)/1000);lastTick=now;rotationProgress+=s.speed*dt;const completed=Math.floor(rotationProgress);if(completed>0){gain(completed*perRotation());rotationProgress-=completed}$("#orbit").style.transform="rotate("+(rotationProgress*360)+"deg)";$("#rotationProgress").style.width=(rotationProgress*100)+"%";$("#rotationLabel").textContent="次の1周まで "+Math.floor(rotationProgress*100)+"%";render()}
 setInterval(gameTick,50);
 setInterval(()=>localStorage.setItem(KEY,JSON.stringify(Object.assign(s,{last:Date.now()}))),5000);
