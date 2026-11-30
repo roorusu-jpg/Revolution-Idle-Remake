@@ -111,8 +111,8 @@ const ascPower=()=>10;
 // Official-style buyable scaling: base cost × completed ascensions × current-stage level growth.
 const price=i=>{const c=s.circles[i],d=colors[i];let cost=d.cost;for(let a=0;a<c.asc;a++)cost*=Math.pow(d.scale+.1*a,100);return cost*Math.pow(d.scale+.1*c.asc,c.level)};
 // Each purchased level adds one base-speed unit to the circle's laps per second.
-const lapSpeed=i=>colors[i].speed*s.circles[i].level;
-const nextLapSpeed=i=>colors[i].speed*(s.circles[i].level+1);
+const lapSpeed=i=>colors[i].speed*Math.pow(s.circles[i].level,.75);
+const nextLapSpeed=i=>colors[i].speed*Math.pow(s.circles[i].level+1,.75);
 const totalMult=()=>s.circles.reduce((v,c)=>v*c.mult,1);
 const scorePerLap=()=>Math.pow(totalMult()*s.pMult,s.exponent);
 const totalLaps=()=>s.circles.reduce((v,c,i)=>v+(unlocked(i)?lapSpeed(i):0),0);
