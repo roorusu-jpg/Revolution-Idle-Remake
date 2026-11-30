@@ -97,8 +97,11 @@ const $=id=>document.getElementById(id);
 const fmt=n=>{if(!Number.isFinite(n))return "∞";if(n>=1e300)return n.toExponential(2);if(n>=1e9)return n.toExponential(2);if(n>=1e6)return (n/1e6).toFixed(2)+"M";if(n>=1e3)return (n/1e3).toFixed(2)+"K";return n.toFixed(n<10?2:0)};
 const unlocked=i=>i===0||s.circles[i-1].level>=5||s.circles[i-1].asc>0;
 const cap=c=>100+c.asc*10;
+// Official-style buyable scaling: base cost × completed ascensions × current-stage level growth.
 const price=i=>{const c=s.circles[i],d=colors[i];let cost=d.cost;for(let a=0;a<c.asc;a++)cost*=Math.pow(d.scale+.1*a,100);return cost*Math.pow(d.scale+.1*c.asc,c.level)};
+// Each purchased level adds one base-speed unit to the circle's laps per second.
 const lapSpeed=i=>colors[i].speed*s.circles[i].level;
+const nextLapSpeed=i=>colors[i].speed*(s.circles[i].level+1);
 const totalMult=()=>s.circles.reduce((v,c)=>v*c.mult,1);
 const scorePerLap=()=>Math.pow(totalMult()*s.pMult,s.exponent);
 const totalLaps=()=>s.circles.reduce((v,c,i)=>v+(unlocked(i)?lapSpeed(i):0),0);
@@ -112,7 +115,7 @@ $("ascensions").textContent=s.circles.reduce((a,c)=>a+c.asc,0);
 const pGain=Math.max(0,Math.floor(s.score/1e9));$("nextpmult").textContent="x"+fmt(s.pMult+pGain);$("nextexp").textContent=(s.exponent+(s.score>=1e10?.03:0)).toFixed(2);
 $("prestige").disabled=s.score<1e10;
 $("mults").innerHTML=colors.map((d,i)=>'<div class="mult-chip '+(unlocked(i)?"":"locked")+'"><span style="color:'+d.hex+'">● '+d.name.slice(0,3)+'</span><b>x'+fmt(s.circles[i].mult)+'</b></div>').join("");
-$("circles").innerHTML=colors.map((d,i)=>{const c=s.circles[i],open=unlocked(i),cost=price(i),max=c.level>=cap(c);return '<div class="circle-row '+(!open?"locked-row":"")+'"><div class="dot" style="background:'+d.hex+';color:'+d.hex+'"></div><div class="circle-info"><b>'+d.ja+' / '+d.name+'　Lv.'+c.level+'/'+cap(c)+'　A.'+c.asc+'</b><small>現在速度 '+fmt(lapSpeed(i))+' laps/s · 次Lv. +'+fmt(d.speed)+' laps/s<br>次Lv.費用 '+fmt(cost)+' ⵙ · 価格上昇 x'+fmt(d.scale+.1*c.asc)+' · Mult Gain +'+fmt(c.multGain)+'</small></div><div class="circle-actions">'+(open?'<button data-buy="'+i+'" '+(s.score<cost||max?"disabled":"")+'>Lv.UP</button>'+(max?'<button data-asc="'+i+'">Ascend</button>':""):'<span class="muted">Lv.5で解放</span>')+'</div></div>'}).join("");
+$("circles").innerHTML=colors.map((d,i)=>{const c=s.circles[i],open=unlocked(i),cost=price(i),max=c.level>=cap(c);return '<div class="circle-row '+(!open?"locked-row":"")+'"><div class="dot" style="background:'+d.hex+';color:'+d.hex+'"></div><div class="circle-info"><b>'+d.ja+' / '+d.name+'　Lv.'+c.level+'/'+cap(c)+'　A.'+c.asc+'</b><small>現在速度 '+fmt(lapSpeed(i))+' laps/s → 次Lv後 '+fmt(nextLapSpeed(i))+' laps/s<br>次Lv.費用 '+fmt(cost)+' ⵙ · 価格上昇 x'+fmt(d.scale+.1*c.asc)+' / Lv · Mult Gain +'+fmt(c.multGain)+'</small></div><div class="circle-actions">'+(open?'<button data-buy="'+i+'" '+(s.score<cost||max?"disabled":"")+'>Lv.UP · '+fmt(cost)+'</button>'+(max?'<button data-asc="'+i+'">Ascend</button>':""):'<span class="muted">Lv.5で解放</span>')+'</div></div>'}).join("");
 }
 $("circles").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=Number(b.dataset.buy??b.dataset.asc);if(!Number.isInteger(i)||!s.circles[i])return;const c=s.circles[i];if(b.dataset.buy!==undefined){const cost=price(i);if(s.score>=cost&&c.level<cap(c)){s.score-=cost;c.level++;render()}}else if(b.dataset.asc!==undefined&&c.level>=cap(c)){if(confirm(colors[i].ja+"をAscensionしますか？ レベルが5に戻り、Mult Gainが10倍になります。")){c.level=5;c.asc++;c.multGain*=10;render();save(true)}}});
 $("prestige").onclick=()=>{if(s.score<1e10)return;const p=Math.max(1,Math.floor(s.score/1e9));if(confirm("PrestigeしてP.Multをx"+fmt(s.pMult+p)+"にしますか？ Scoreとサークル進行がリセットされます。")){s.pMult+=p;s.exponent+=.03;s.prestiges++;s.score=0;s.circles=colors.map((c,i)=>({level:i===0?5:0,asc:0,mult:1,multGain:.01,progress:0}));render();save(true);$("status").textContent="Prestige完了！ P.MultとExponentが強化されました。"}};
