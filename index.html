@@ -125,7 +125,7 @@ function tick(){const now=performance.now(),dt=Math.min(.25,(now-last)/1000);las
 s.circles.forEach((c,i)=>{if(!unlocked(i)||c.level<=0)return;c.progress+=lapSpeed(i)*dt;const done=Math.floor(c.progress);if(done>0){c.progress-=done;c.mult+=c.multGain*done;laps+=done}});
 if(laps>0){const earned=scorePerLap()*laps;s.score+=earned;s.total+=earned;s.best=Math.max(s.best,s.score)}
 const active=s.circles.findIndex((c,i)=>unlocked(i)&&c.level>0);const p=active>=0?s.circles[active].progress:0;$("lapbar").style.width=(p*100)+"%";$("laptext").textContent=(active>=0?colors[active].name:"Red")+": "+Math.floor(p*100)+"%";
-$("orbit").querySelectorAll(".orbit-ring").forEach((r,i)=>{const c=s.circles[i];r.classList.toggle("active",unlocked(i)&&c.level>0);r.style.setProperty("--ring",colors[i].hex);r.style.transform="rotate("+(c.progress*360)+"deg)});
+$("orbit").querySelectorAll(".orbit-ring").forEach((r,i)=>{const c=s.circles[i];r.classList.toggle("active",unlocked(i)&&c.level>0);r.style.setProperty("--ring",colors[i].hex);r.style.transform="rotate("+(c.progress*360)+"deg)";});
 ui+=dt;if(ui>.2){render();ui=0}
 }
 const orbit=$("orbit");colors.forEach((d,i)=>{const r=document.createElement("div");r.className="orbit-ring";r.style.setProperty("--inset",(i*4.25)+"%");r.style.setProperty("--ring",d.hex);r.setAttribute("aria-label",d.name+" orbit");orbit.appendChild(r)});
