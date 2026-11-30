@@ -8,19 +8,19 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#29345e 0,var(--bg) 52%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(16px,calc((100% - 1400px)/2));border-bottom:1px solid var(--line);background:#101426ee;position:sticky;top:0;backdrop-filter:blur(12px);z-index:10}
 h1{font-size:clamp(18px,3vw,25px);margin:0}.version,.muted{color:var(--muted);font-size:12px}
-.app-layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;padding:18px 16px 36px}
-.sidebar{display:flex;flex-direction:column;gap:7px;position:sticky;top:88px;height:max-content;padding:10px;background:#121a30;border:1px solid var(--line);border-radius:14px}
-.nav-btn{display:flex;align-items:center;gap:11px;text-align:left;padding:12px 13px;border:1px solid transparent;background:transparent;color:var(--muted);border-radius:9px;font-weight:650}
+.app-layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;padding:18px 16px 36px}
+.sidebar{display:flex;flex-direction:column;gap:7px;position:sticky;top:88px;height:max-content;padding:7px;background:#121a30;border:1px solid var(--line);border-radius:14px}
+.nav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:10px 3px;font-size:10px;border:1px solid transparent;background:transparent;color:var(--muted);border-radius:9px;font-weight:650}
 .nav-btn:hover{background:var(--panel2);color:var(--text)}.nav-btn.active{background:linear-gradient(110deg,#626ff0aa,#8d72ff44);border-color:var(--accent);color:#fff}
-.nav-icon{width:22px;text-align:center;font-size:17px}.sidebar-caption{padding:12px 10px 4px;color:var(--muted);font-size:10px;letter-spacing:1.5px}
+.nav-icon{width:22px;text-align:center;font-size:20px}.sidebar-caption{padding:12px 10px 4px;color:var(--muted);font-size:10px;letter-spacing:1.5px}
 .pages{min-width:0}.page{display:none}.page.active{display:block}
-.game-grid{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(380px,1.15fr);gap:16px;align-items:start}
+.game-grid{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(400px,1.18fr);gap:14px;align-items:start}
 .panel{background:linear-gradient(145deg,var(--panel),#171d32);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 12px 35px #0003}.stage{display:flex;flex-direction:column;align-items:center;min-height:520px;position:sticky;top:88px}
 .orbit-wrap{width:min(30vw,330px);min-width:220px;aspect-ratio:1;display:grid;place-items:center;position:relative;margin:18px auto}.orbit{position:absolute;inset:0;border-radius:50%;transform:rotate(0deg)}
 .orbit-ring{position:absolute;border:2px solid var(--ring);border-radius:50%;inset:var(--inset);opacity:.12;transition:opacity .3s}.orbit-ring.active{opacity:1;filter:drop-shadow(0 0 5px var(--ring))}.orbit-ring::before{content:"";position:absolute;left:calc(50% - 5px);top:-5px;width:10px;height:10px;border-radius:50%;background:var(--ring);box-shadow:0 0 10px var(--ring)}
 .satellite{position:absolute;left:calc(50% - 6px);top:-6px;width:12px;height:12px;border-radius:50%;background:var(--ring);box-shadow:0 0 12px var(--ring)}
 .core{width:20%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8e9cff 38%,#4956c9 78%);box-shadow:0 0 38px #8292ff;z-index:1}
-.mults{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%;margin:4px 0 12px}.mult-chip{padding:7px 3px;border-radius:8px;background:var(--panel2);text-align:center;font-size:11px;border:1px solid var(--line)}.mult-chip b{display:block;font-size:12px;overflow-wrap:anywhere}.mult-chip.locked{opacity:.28}
+.mults{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;width:100%;margin:0 0 14px}.resource-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}.resource-bar .stat{border:1px solid var(--line)}.resource-mults{background:linear-gradient(145deg,var(--panel),#171d32);border:1px solid var(--line);border-radius:12px;padding:9px;margin-bottom:15px}.resource-mults .mult-chip{padding:6px 2px;background:#121a30}.resource-mults .mult-chip span{font-size:10px}.resource-mults .mult-chip b{font-size:11px}.mult-chip{padding:7px 3px;border-radius:8px;background:var(--panel2);text-align:center;font-size:11px;border:1px solid var(--line)}.mult-chip b{display:block;font-size:12px;overflow-wrap:anywhere}.mult-chip.locked{opacity:.28}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.stat{background:var(--panel2);padding:10px 5px;border-radius:10px;text-align:center;min-width:0}.stat strong{display:block;font-size:clamp(15px,2.7vw,21px);overflow-wrap:anywhere}.stat span{font-size:11px;color:var(--muted)}
 .progress-track{width:100%;height:7px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:15px}.progress-track div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#4de0c1)}
 button,select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:9px 11px;font:inherit;cursor:pointer}button:hover{border-color:var(--accent);filter:brightness(1.12)}button:disabled{opacity:.4;cursor:not-allowed}button.primary{background:linear-gradient(120deg,#626ff0,#8d72ff);border:0;font-weight:700}
@@ -28,10 +28,10 @@ button,select{background:var(--panel2);border:1px solid var(--line);color:var(--
 .page-panel{max-width:900px}.page-description{color:var(--muted);font-size:13px;line-height:1.7}.page-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.option-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}.option-row:last-child{border-bottom:0}
 footer{max-width:1440px;margin:auto;padding:0 16px 24px;color:var(--muted);font-size:11px;text-align:center}
 @media(max-width:900px){.game-grid{grid-template-columns:1fr}.stage{position:static;min-height:0}.orbit-wrap{width:min(65vw,310px)}}
-@media(max-width:650px){header{padding:12px 14px}.app-layout{display:block;padding:12px 10px 86px}.sidebar{position:fixed;z-index:20;left:8px;right:8px;bottom:8px;top:auto;height:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px;background:#11182df5;box-shadow:0 8px 30px #0008}.nav-btn{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:7px 2px;font-size:10px;text-align:center}.nav-icon{font-size:17px}.sidebar-caption{display:none}.game-grid{grid-template-columns:1fr}.panel{padding:13px}.orbit-wrap{width:min(72vw,290px);min-width:0}.circle-row{grid-template-columns:25px minmax(0,1fr) auto;gap:7px;padding:9px}.circle-actions{flex-direction:column}.circle-actions button{width:100%;padding:6px}.mults{grid-template-columns:repeat(5,1fr)}.option-row{align-items:flex-start;flex-direction:column;gap:8px}}
+@media(max-width:650px){header{padding:12px 14px}.app-layout{display:block;padding:10px 9px 16px}.sidebar{position:sticky;z-index:20;top:61px;left:auto;right:auto;bottom:auto;height:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;margin-bottom:10px;background:#11182df5;box-shadow:0 5px 20px #0005}.nav-btn{display:flex;flex-direction:row;justify-content:center;gap:6px;padding:8px 2px;font-size:11px;text-align:center}.nav-icon{font-size:16px}.sidebar-caption{display:none}.game-grid{grid-template-columns:1fr}.panel{padding:13px}.orbit-wrap{width:min(72vw,290px);min-width:0}.circle-row{grid-template-columns:25px minmax(0,1fr) auto;gap:7px;padding:9px}.circle-actions{flex-direction:column}.circle-actions button{width:100%;padding:6px}.mults{grid-template-columns:repeat(5,1fr)}.resource-mults{overflow:hidden}.resource-bar{gap:5px}.resource-bar .stat{padding:8px 2px}.resource-bar .stat strong{font-size:15px}.option-row{align-items:flex-start;flex-direction:column;gap:8px}}
 </style></head>
 <body>
-<header><div><h1>◉ Revolution Idle Remake</h1><div class="version">v0.3.1 · 10色のサークル / メニュー配置を調整</div></div><div class="version">IDLE GAME</div></header>
+<header><div><h1>◉ Revolution Idle Remake</h1><div class="version">v0.3.2 · 本家風インターフェース</div></div><div class="version">IDLE GAME</div></header>
 <div class="app-layout">
 <aside class="sidebar" aria-label="ゲームメニュー">
 <div class="sidebar-caption">GAME MENU</div>
@@ -41,11 +41,17 @@ footer{max-width:1440px;margin:auto;padding:0 16px 24px;color:var(--muted);font-
 <button class="nav-btn" data-tab="options"><span class="nav-icon">⚙</span><span>Options</span></button>
 </aside>
 <main class="pages">
-<section class="page active" data-page="game"><div class="game-grid">
+<section class="page active" data-page="game">
+<div class="resource-bar">
+<div class="stat"><strong id="score">0</strong><span>Score ⵙ</span></div>
+<div class="stat"><strong id="income">0</strong><span>Score / 秒</span></div>
+<div class="stat"><strong id="pmult">x1.00</strong><span>P.Mult</span></div>
+</div>
+<div class="resource-mults"><div class="mults" id="mults"></div></div>
+<div class="game-grid">
 <section class="panel stage">
 <div class="muted">REVOLUTION</div><div class="orbit-wrap"><div class="orbit" id="orbit"><div class="satellite" id="satellite"></div></div><div class="core"></div></div>
-<div class="mults" id="mults"></div>
-<div class="stats"><div class="stat"><strong id="score">0</strong><span>Score</span></div><div class="stat"><strong id="income">0</strong><span>Score / 秒</span></div><div class="stat"><strong id="pmult">x1.00</strong><span>P.Mult</span></div></div>
+<div class="stage-label">REVOLUTION</div>
 <div class="progress-track"><div id="lapbar"></div></div><p class="muted" id="laptext">Red: 0%</p>
 <p class="muted" id="status">サークルを強化してScoreを増やそう。</p>
 </section>
@@ -90,9 +96,9 @@ let s;
 try{s=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}"));if(!Array.isArray(s.circles)||s.circles.length!==10)s=fresh();}catch(e){s=fresh()}
 const $=id=>document.getElementById(id);
 const fmt=n=>{if(!Number.isFinite(n))return "∞";if(n>=1e300)return n.toExponential(2);if(n>=1e9)return n.toExponential(2);if(n>=1e6)return (n/1e6).toFixed(2)+"M";if(n>=1e3)return (n/1e3).toFixed(2)+"K";return n.toFixed(n<10?2:0)};
-const unlocked=i=>i===0||s.circles[i-1].level>=10||s.circles[i-1].asc>0;
+const unlocked=i=>i===0||s.circles[i-1].level>=5||s.circles[i-1].asc>0;
 const cap=c=>100+c.asc*10;
-const price=i=>{const c=s.circles[i],d=colors[i];return d.cost*Math.pow(d.scale+.1*c.asc, c.level+5*c.asc)};
+const price=i=>{const c=s.circles[i],d=colors[i];return d.cost*Math.pow(d.scale,100*c.asc)*Math.pow(d.scale+.1*c.asc,c.level)};
 const lapSpeed=i=>colors[i].speed*s.circles[i].level;
 const totalMult=()=>s.circles.reduce((v,c)=>v*c.mult,1);
 const scorePerLap=()=>Math.pow(totalMult()*s.pMult,s.exponent);
@@ -107,7 +113,7 @@ $("ascensions").textContent=s.circles.reduce((a,c)=>a+c.asc,0);
 const pGain=Math.max(0,Math.floor(s.score/1e9));$("nextpmult").textContent="x"+fmt(s.pMult+pGain);$("nextexp").textContent=(s.exponent+(s.score>=1e10?.03:0)).toFixed(2);
 $("prestige").disabled=s.score<1e10;
 $("mults").innerHTML=colors.map((d,i)=>'<div class="mult-chip '+(unlocked(i)?"":"locked")+'"><span style="color:'+d.hex+'">● '+d.name.slice(0,3)+'</span><b>x'+fmt(s.circles[i].mult)+'</b></div>').join("");
-$("circles").innerHTML=colors.map((d,i)=>{const c=s.circles[i],open=unlocked(i),cost=price(i),max=c.level>=cap(c);return '<div class="circle-row '+(!open?"locked-row":"")+'"><div class="dot" style="background:'+d.hex+';color:'+d.hex+'"></div><div class="circle-info"><b>'+d.ja+' / '+d.name+'　Lv.'+c.level+'/'+cap(c)+'　A.'+c.asc+'</b><small>速度 '+fmt(lapSpeed(i))+' laps/s · Mult Gain +'+fmt(c.multGain)+' · 次の費用 '+fmt(cost)+'</small></div><div class="circle-actions">'+(open?'<button data-buy="'+i+'" '+(s.score<cost||max?"disabled":"")+'>Lv.UP</button>'+(max?'<button data-asc="'+i+'">Ascend</button>':""):'<span class="muted">前の輪 Lv.5で解放</span>')+'</div></div>'}).join("");
+$("circles").innerHTML=colors.map((d,i)=>{const c=s.circles[i],open=unlocked(i),cost=price(i),max=c.level>=cap(c);return '<div class="circle-row '+(!open?"locked-row":"")+'"><div class="dot" style="background:'+d.hex+';color:'+d.hex+'"></div><div class="circle-info"><b>'+d.ja+' / '+d.name+'　Lv.'+c.level+'/'+cap(c)+'　A.'+c.asc+'</b><small>速度 '+fmt(lapSpeed(i))+' laps/s · Mult Gain +'+fmt(c.multGain)+' · 次の費用 '+fmt(cost)+'</small></div><div class="circle-actions">'+(open?'<button data-buy="'+i+'" '+(s.score<cost||max?"disabled":"")+'>Lv.UP</button>'+(max?'<button data-asc="'+i+'">Ascend</button>':""):'<span class="muted">Lv.5で解放</span>')+'</div></div>'}).join("");
 }
 $("circles").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=Number(b.dataset.buy??b.dataset.asc);if(!Number.isInteger(i)||!s.circles[i])return;const c=s.circles[i];if(b.dataset.buy!==undefined){const cost=price(i);if(s.score>=cost&&c.level<cap(c)){s.score-=cost;c.level++;render()}}else if(b.dataset.asc!==undefined&&c.level>=cap(c)){if(confirm(colors[i].ja+"をAscensionしますか？ レベルが5に戻り、Mult Gainが10倍になります。")){c.level=5;c.asc++;c.multGain*=10;render();save(true)}}});
 $("prestige").onclick=()=>{if(s.score<1e10)return;const p=Math.max(1,Math.floor(s.score/1e9));if(confirm("PrestigeしてP.Multをx"+fmt(s.pMult+p)+"にしますか？ Scoreとサークル進行がリセットされます。")){s.pMult+=p;s.exponent+=.03;s.prestiges++;s.score=0;s.circles=colors.map((c,i)=>({level:i===0?5:0,asc:0,mult:1,multGain:.01,progress:0}));render();save(true);$("status").textContent="Prestige完了！ P.MultとExponentが強化されました。"}};
