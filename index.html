@@ -25,7 +25,7 @@ footer{max-width:1100px;margin:auto;padding:0 16px 24px;color:var(--muted);font-
 </style>
 </head>
 <body>
-<header><div><h1>◉ Revolution Idle Remake</h1><div class="version">Prototype v0.1.0 · オリジナル試作版</div></div><div class="toolbar"><label class="muted" for="theme">テーマ</label><select id="theme"><option value="violet">ネオンバイオレット</option><option value="ocean">オーシャン</option><option value="sunset">サンセット</option></select></div></header>
+<header><div><h1>◉ Revolution Idle Remake</h1><div class="version">Prototype v0.1.1 · 1周ごとに獲得</div></div><div class="toolbar"><label class="muted" for="theme">テーマ</label><select id="theme"><option value="violet">ネオンバイオレット</option><option value="ocean">オーシャン</option><option value="sunset">サンセット</option></select></div></header>
 <main>
 <section class="panel stage">
 <div class="muted">YOUR REVOLUTION</div>
@@ -52,7 +52,7 @@ const $=id=>document.getElementById(id);
 const fmt=n=>{if(n>=1e9)return (n/1e9).toFixed(2)+"B";if(n>=1e6)return (n/1e6).toFixed(2)+"M";if(n>=1e3)return (n/1e3).toFixed(2)+"K";return Math.floor(n).toLocaleString("ja-JP")};
 function load(){try{return Object.assign({},defaults,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){return Object.assign({},defaults)}}
 function save(){s.last=Date.now();localStorage.setItem(KEY,JSON.stringify(s));$("status").textContent="セーブしました。次回も続きから遊べるよ！"}
-function perRotation(){return s.mult*(1+s.upgrades.power*.25)*(1+(s.skills.includes("flow")?.5:0))}
+function perRotation(){return s.mult*(1+s.upgrades.power*.25)*(1+(s.skills.includes("flow")?.5:0))*(1+(s.skills.includes("touch")?.5:0))}
 function gain(n){s.energy+=n;s.total+=n;s.best=Math.max(s.best,s.energy)}
 const upgrades=[
 {id:"power",name:"エネルギー増幅器",desc:"自動獲得量 +25%",base:20},
@@ -61,7 +61,7 @@ const upgrades=[
 ];
 const skills=[
 {id:"flow",name:"永久機関",desc:"自動獲得量をさらに強化",cost:3},
-{id:"touch",name:"共鳴タップ",desc:"タップ獲得量が3倍",cost:2},
+{id:"touch",name:"共鳴タップ",desc:"1周ごとの獲得量 +50%",cost:2},
 {id:"core",name:"星核の知識",desc:"基本倍率 +0.5",cost:4},
 {id:"idle",name:"時空の余白",desc:"オフライン報酬が増加",cost:5}
 ];
