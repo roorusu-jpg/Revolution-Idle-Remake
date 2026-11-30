@@ -30,7 +30,7 @@ footer{max-width:1440px;margin:auto;padding:0 16px 24px;color:var(--muted);font-
 @media(max-width:650px){header{padding:12px 14px}.app-layout{display:block;padding:10px 9px 16px}.sidebar{position:sticky;z-index:20;top:61px;left:auto;right:auto;bottom:auto;height:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;margin-bottom:10px;background:#11182df5;box-shadow:0 5px 20px #0005}.nav-btn{display:flex;flex-direction:row;justify-content:center;gap:6px;padding:8px 2px;font-size:11px;text-align:center}.nav-icon{font-size:16px}.sidebar-caption{display:none}.game-grid{grid-template-columns:1fr}.panel{padding:13px}.orbit-wrap{width:min(78vw,340px);min-width:0}.circle-row{grid-template-columns:25px minmax(0,1fr) auto;gap:7px;padding:9px}.circle-actions{flex-direction:column}.circle-actions button{width:100%;padding:6px}.mults{grid-template-columns:repeat(5,1fr)}.resource-mults{overflow:hidden}.resource-bar{gap:5px}.resource-bar .stat{padding:8px 2px}.resource-bar .stat strong{font-size:15px}.option-row{align-items:flex-start;flex-direction:column;gap:8px}}
 </style></head>
 <body>
-<header><div><h1>◉ Revolution Idle Remake</h1><div class="version">v0.3.3 · 独立回転オービット</div></div><div class="version">IDLE GAME</div></header>
+<header><div><h1>◉ Revolution Idle Remake</h1><div class="version">v0.3.4 · 内側から広がるサークル</div></div><div class="version">IDLE GAME</div></header>
 <div class="app-layout">
 <aside class="sidebar" aria-label="ゲームメニュー">
 <div class="sidebar-caption">GAME MENU</div>
@@ -128,7 +128,7 @@ const active=s.circles.findIndex((c,i)=>unlocked(i)&&c.level>0);const p=active>=
 $("orbit").querySelectorAll(".orbit-ring").forEach((r,i)=>{const c=s.circles[i];r.classList.toggle("active",unlocked(i)&&c.level>0);r.style.setProperty("--ring",colors[i].hex);r.style.transform="rotate("+(c.progress*360)+"deg)";});
 ui+=dt;if(ui>.2){render();ui=0}
 }
-const orbit=$("orbit");colors.forEach((d,i)=>{const r=document.createElement("div");r.className="orbit-ring";r.style.setProperty("--inset",(i*4.25)+"%");r.style.setProperty("--ring",d.hex);r.setAttribute("aria-label",d.name+" orbit");orbit.appendChild(r)});
+const orbit=$("orbit");colors.forEach((d,i)=>{const r=document.createElement("div");r.className="orbit-ring";r.style.setProperty("--inset",((colors.length-1-i)*4.25)+"%");r.style.setProperty("--ring",d.hex);r.setAttribute("aria-label",d.name+" orbit");orbit.appendChild(r)});
 document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.dataset.page===btn.dataset.tab));}));
 theme();render();setInterval(tick,40);setInterval(()=>save(true),5000);window.addEventListener("beforeunload",()=>save(true));
 })();
