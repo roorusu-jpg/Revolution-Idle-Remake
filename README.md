@@ -13,10 +13,10 @@ Create a **Static Site** connected to this repository:
 
 ## Prototype features
 - Rotating orbital display and passive energy generation
-- Tap boost, upgrades, and prestige reset
+- Energy earned per completed revolution, upgrades, and prestige reset
 - Persistent skill tree
 - Theme selection
 - Browser local save and offline progress estimate
 
 ## Version
-v0.1.0
+v0.1.1
