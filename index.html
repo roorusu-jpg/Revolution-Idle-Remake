@@ -30,7 +30,7 @@ footer{max-width:1440px;margin:auto;padding:0 16px 24px;color:var(--muted);font-
 @media(max-width:650px){header{padding:12px 14px}.app-layout{display:block;padding:10px 9px 16px}.sidebar{position:sticky;z-index:20;top:61px;left:auto;right:auto;bottom:auto;height:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;margin-bottom:10px;background:#11182df5;box-shadow:0 5px 20px #0005}.nav-btn{display:flex;flex-direction:row;justify-content:center;gap:6px;padding:8px 2px;font-size:11px;text-align:center}.nav-icon{font-size:16px}.sidebar-caption{display:none}.game-grid{grid-template-columns:1fr}.panel{padding:13px}.orbit-wrap{width:min(78vw,340px);min-width:0}.circle-row{grid-template-columns:25px minmax(0,1fr) auto;gap:7px;padding:9px}.circle-actions{flex-direction:column}.circle-actions button{width:100%;padding:6px}.mults{grid-template-columns:repeat(4,1fr)}.resource-mults{overflow:hidden}.resource-bar{gap:5px}.resource-bar .stat{padding:8px 2px}.resource-bar .stat strong{font-size:15px}.option-row{align-items:flex-start;flex-direction:column;gap:8px}}
 </style></head>
 <body>
-<header><div><h1>◉ Revolution Idle Remake</h1><div class="version">v0.3.8 · Ascension表示と強化を本家仕様に調整</div></div><div class="version">IDLE GAME</div></header>
+<header><div><h1>◉ Revolution Idle Remake</h1><div class="version">v0.3.9 · 1周ごとのMult Gainを+0.1に調整</div></div><div class="version">IDLE GAME</div></header>
 <div class="app-layout">
 <aside class="sidebar" aria-label="ゲームメニュー">
 <div class="sidebar-caption">GAME MENU</div>
@@ -90,9 +90,9 @@ const colors=[
 {name:"Pink",ja:"ピンク",hex:"#f27acb",cost:1e18,scale:1.52,speed:.022},
 {name:"White",ja:"白",hex:"#f2f4ff",cost:1e27,scale:1.56,speed:.02}
 ];
-const fresh=()=>({score:0,total:0,best:0,pMult:1,exponent:1,prestiges:0,theme:"violet",last:Date.now(),circles:colors.map((c,i)=>({level:i===0?5:0,asc:0,mult:1,multGain:.01,progress:0}))});
+const fresh=()=>({score:0,total:0,best:0,pMult:1,exponent:1,prestiges:0,theme:"violet",last:Date.now(),multGainVersion:2,circles:colors.map((c,i)=>({level:i===0?5:0,asc:0,mult:1,multGain:.1,progress:0}))});
 let s;
-try{s=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"{}"));if(!Array.isArray(s.circles)||s.circles.length!==10)s=fresh();}catch(e){s=fresh()}
+try{const loaded=JSON.parse(localStorage.getItem(KEY)||"{}");s=Object.assign(fresh(),loaded);if(!Array.isArray(s.circles)||s.circles.length!==10)s=fresh();else if(loaded.multGainVersion!==2){s.circles.forEach(c=>{c.multGain=(Number(c.multGain)||.01)*10});s.multGainVersion=2;}}catch(e){s=fresh()}
 const $=id=>document.getElementById(id);
 const fmt=n=>{if(!Number.isFinite(n))return "∞";if(n>=1e300)return n.toExponential(2);if(n>=1e9)return n.toExponential(2);if(n>=1e6)return (n/1e6).toFixed(2)+"M";if(n>=1e3)return (n/1e3).toFixed(2)+"K";return n.toFixed(n<10?2:0)};
 const unlocked=i=>i===0||s.circles[i-1].level>=5||s.circles[i-1].asc>0;
