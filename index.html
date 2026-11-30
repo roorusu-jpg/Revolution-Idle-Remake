@@ -17,7 +17,7 @@ h1{font-size:clamp(18px,3vw,25px);margin:0;letter-spacing:.02em}.version{font-si
 .core{width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8e9cff 35%,#4956c9 75%);box-shadow:0 0 40px #8292ff;z-index:1}
 .satellite{position:absolute;width:17px;height:17px;border-radius:50%;background:var(--accent2);box-shadow:0 0 20px var(--accent2);left:calc(50% - 8px);top:-8px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:100%}.stat{background:var(--panel2);padding:12px;border-radius:12px;text-align:center}.stat strong{display:block;font-size:clamp(16px,3vw,22px);overflow-wrap:anywhere}.stat span{font-size:12px;color:var(--muted)}
-.actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:15px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:15px}.progress-track{width:100%;height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:16px}.progress-track div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px}
 button,select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 13px;font:inherit;cursor:pointer}button:hover{border-color:var(--accent);filter:brightness(1.12)}button.primary{background:linear-gradient(120deg,#626ff0,#8d72ff);border:0;font-weight:700}button:disabled{opacity:.45;cursor:not-allowed}
 .section-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;font-size:18px}.muted{color:var(--muted);font-size:13px}.upgrade,.skill{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;margin:9px 0}.upgrade p,.skill p{margin:3px 0 0;color:var(--muted);font-size:12px}.upgrade button{white-space:nowrap}.skills{display:grid;grid-template-columns:1fr 1fr;gap:8px}.skill{display:block;margin:0}.skill button{width:100%;margin-top:9px}.skill.unlocked{border-color:var(--accent2)}.toolbar{display:flex;gap:8px;align-items:center}.toolbar select{padding:7px}
 footer{max-width:1100px;margin:auto;padding:0 16px 24px;color:var(--muted);font-size:12px;text-align:center}
@@ -35,7 +35,7 @@ footer{max-width:1100px;margin:auto;padding:0 16px 24px;color:var(--muted);font-
 <div class="stat"><strong id="mult">x1.00</strong><span>倍率</span></div>
 <div class="stat"><strong id="speed">1.0</strong><span>回転 / 秒</span></div>
 </div>
-<div class="actions"><button class="primary" id="boost">エネルギーを集める</button><button id="prestige">転生 <span id="prestigeGain">(+0)</span></button></div>
+<div class="actions"><span class="muted">円が1周するごとにエネルギー獲得！</span><button id="prestige">転生 <span id="prestigeGain">(+0)</span></button></div><div class="progress-track"><div id="rotationProgress"></div></div><p class="muted" id="rotationLabel">次の1周まで 0%</p>
 <p class="muted" id="status">円を回転させてエネルギーを集めよう。</p>
 </section>
 <section class="panel"><h2 class="section-title">強化 <span class="muted">ENERGY UPGRADES</span></h2><div id="upgrades"></div></section>
@@ -52,7 +52,7 @@ const $=id=>document.getElementById(id);
 const fmt=n=>{if(n>=1e9)return (n/1e9).toFixed(2)+"B";if(n>=1e6)return (n/1e6).toFixed(2)+"M";if(n>=1e3)return (n/1e3).toFixed(2)+"K";return Math.floor(n).toLocaleString("ja-JP")};
 function load(){try{return Object.assign({},defaults,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){return Object.assign({},defaults)}}
 function save(){s.last=Date.now();localStorage.setItem(KEY,JSON.stringify(s));$("status").textContent="セーブしました。次回も続きから遊べるよ！"}
-function rate(){return s.speed*s.mult*(1+s.upgrades.power*.25)*(1+(s.skills.includes("flow")?.5:0))}
+function perRotation(){return s.mult*(1+s.upgrades.power*.25)*(1+(s.skills.includes("flow")?.5:0))}
 function gain(n){s.energy+=n;s.total+=n;s.best=Math.max(s.best,s.energy)}
 const upgrades=[
 {id:"power",name:"エネルギー増幅器",desc:"自動獲得量 +25%",base:20},
@@ -71,7 +71,6 @@ function render(){
 $("points").textContent=fmt(s.energy);$("mult").textContent="x"+s.mult.toFixed(2);$("speed").textContent=s.speed.toFixed(1);
 $("total").textContent=fmt(s.total);$("best").textContent=fmt(s.best);$("rebirths").textContent=s.rebirths;
 $("prestigeGain").textContent="(+"+Math.floor(Math.sqrt(s.total/1000))+")";
-$("orbit").style.animation="spin "+(1/Math.max(.15,s.speed))+"s linear infinite";
 $("orbit").style.borderColor=getComputedStyle(document.documentElement).getPropertyValue("--accent");
 $("upgrades").innerHTML=upgrades.map(u=>{let c=cost(u),lv=s.upgrades[u.id]||0;return '<div class="upgrade"><div><strong>'+u.name+' · Lv.'+lv+'</strong><p>'+u.desc+' / 次の費用 '+fmt(c)+'</p></div><button data-up="'+u.id+'" '+(s.energy<c?"disabled":"")+'>購入</button></div>'}).join("");
 $("skills").innerHTML=skills.map(k=>{let on=s.skills.includes(k.id);return '<div class="skill '+(on?"unlocked":"")+'"><strong>'+k.name+'</strong><p>'+k.desc+'</p><p>必要ポイント: '+k.cost+'</p><button data-skill="'+k.id+'" '+(on||s.skillPoints<k.cost?"disabled":"")+'>'+(on?"解放済み":"解放")+'</button></div>'}).join("");
@@ -81,13 +80,14 @@ document.addEventListener("click",e=>{
 let u=e.target.dataset.up;if(u){let item=upgrades.find(x=>x.id===u),c=cost(item);if(s.energy>=c){s.energy-=c;s.upgrades[u]++;if(u==="speed")s.speed+=.5;if(u==="mult")s.mult+=.15;render()}}
 let k=e.target.dataset.skill;if(k){let item=skills.find(x=>x.id===k);if(item&&!s.skills.includes(k)&&s.skillPoints>=item.cost){s.skillPoints-=item.cost;s.skills.push(k);if(k==="core")s.mult+=.5;render()}}
 });
-$("boost").onclick=()=>{gain(s.click*(s.skills.includes("touch")?3:1)*s.mult);render()};
 $("prestige").onclick=()=>{let p=Math.floor(Math.sqrt(s.total/1000));if(p<1){$("status").textContent="転生には累計1,000エネルギー以上が必要だよ。";return}if(confirm("転生して "+p+" スキルポイントを獲得する？ エネルギーと通常強化はリセットされます。")){s.skillPoints+=p;s.rebirths++;s.energy=0;s.total=0;s.mult=1+(s.skills.includes("core")?.5:0);s.speed=1;s.click=1;s.upgrades={power:0,speed:0,mult:0};render();save()}};
 $("theme").onchange=e=>{s.theme=e.target.value;let themes={violet:["#101426","#1a2038","#7c8cff","#4de0c1"],ocean:["#071c2a","#10344a","#39bde8","#65f0d0"],sunset:["#271526","#3c2135","#ff8b76","#ffd16a"]};let t=themes[s.theme];document.documentElement.style.setProperty("--bg",t[0]);document.documentElement.style.setProperty("--panel",t[1]);document.documentElement.style.setProperty("--accent",t[2]);document.documentElement.style.setProperty("--accent2",t[3]);save()};
 $("save").onclick=save;
 $("reset").onclick=()=>{if(confirm("セーブデータをすべて消去する？")){localStorage.removeItem(KEY);s=Object.assign({},defaults);render();$("status").textContent="データを初期化しました。"}};
-let elapsed=Math.max(0,Math.min(8*3600,(Date.now()-(s.last||Date.now()))/1000));if(elapsed>5){let bonus=elapsed*rate()*(s.skills.includes("idle")?1:.5);gain(bonus);$("status").textContent="おかえり！ オフライン中に "+fmt(bonus)+" エネルギーを獲得したよ。"}
-setInterval(()=>{gain(rate()/10);render()},100);
+let elapsed=Math.max(0,Math.min(8*3600,(Date.now()-(s.last||Date.now()))/1000));if(elapsed>5){let bonus=elapsed*s.speed*perRotation()*(s.skills.includes("idle")?1:.5);gain(bonus);$("#status").textContent="おかえり！ オフライン中に "+fmt(bonus)+" エネルギーを獲得したよ。"}
+let rotationProgress=0;let lastTick=performance.now();
+function gameTick(){const now=performance.now();const dt=Math.min(1,(now-lastTick)/1000);lastTick=now;rotationProgress+=s.speed*dt;const completed=Math.floor(rotationProgress);if(completed>0){gain(completed*perRotation());rotationProgress-=completed}$("#orbit").style.transform="rotate("+(rotationProgress*360)+"deg)";$("#rotationProgress").style.width=(rotationProgress*100)+"%";$("#rotationLabel").textContent="次の1周まで "+Math.floor(rotationProgress*100)+"%";render()}
+setInterval(gameTick,50);
 setInterval(()=>localStorage.setItem(KEY,JSON.stringify(Object.assign(s,{last:Date.now()}))),5000);
 applyTheme(s.theme);
 render();
